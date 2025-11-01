@@ -1,0 +1,925 @@
+{
+	"info": {
+		"_postman_id": "4d0aa48a-3e4f-42fe-bc4a-4b8a80561439",
+		"name": "Evershop",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27165573",
+		"_collection_link": "https://speeding-moon-917625.postman.co/workspace/DemoEverShop~09b384fe-0e73-4604-9e50-7be8cf1e3f37/collection/27165573-4d0aa48a-3e4f-42fe-bc4a-4b8a80561439?action=share&source=collection_link&creator=27165573"
+	},
+	"item": [
+		{
+			"name": "SignUp",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"full_name\": \"Jon senior\",\n    \"email\": \"jon123@gmail.com\",\n    \"password\": \"jon123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/api/customers",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"api",
+						"customers"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"full_name\": \"Jon senior\",\n    \"email\": \"jon123@gmail.com\",\n    \"password\": \"jon123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://demo.evershop.io/api/customers",
+							"protocol": "https",
+							"host": [
+								"demo",
+								"evershop",
+								"io"
+							],
+							"path": [
+								"api",
+								"customers"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "463"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 25 Oct 2025 17:33:38 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"1cf-IfWO1fe94ogb4MAJqvxd+PhiDqE\""
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"customer_id\": 29597,\n        \"uuid\": \"25fe32c5-c0a0-44e5-beef-01d64b77481f\",\n        \"status\": 1,\n        \"group_id\": 1,\n        \"email\": \"jon123@gmail.com\",\n        \"full_name\": \"Jon senior\",\n        \"created_at\": \"2025-10-25T17:33:38.009Z\",\n        \"updated_at\": \"2025-10-25T17:33:38.009Z\",\n        \"insertId\": 29597,\n        \"links\": [\n            {\n                \"rel\": \"customerGrid\",\n                \"href\": \"/admin/customers\",\n                \"action\": \"GET\",\n                \"types\": [\n                    \"text/xml\"\n                ]\n            },\n            {\n                \"rel\": \"edit\",\n                \"href\": \"/admin/customers/edit/25fe32c5-c0a0-44e5-beef-01d64b77481f\",\n                \"action\": \"GET\",\n                \"types\": [\n                    \"text/xml\"\n                ]\n            }\n        ]\n    }\n}"
+				},
+				{
+					"name": "invalid password length",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"full_name\": \"Jon senior\",\n    \"email\": \"abc@gmail.com\",\n    \"password\": \"12345\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://demo.evershop.io/api/customers",
+							"protocol": "https",
+							"host": [
+								"demo",
+								"evershop",
+								"io"
+							],
+							"path": [
+								"api",
+								"customers"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "96"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 25 Oct 2025 17:32:48 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"60-affgkMvc15UMC+bfkhdf1oM3F4g\""
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"error\": {\n        \"status\": 500,\n        \"message\": \"Password is invalid: Password must be at least 6 characters\"\n    }\n}"
+				},
+				{
+					"name": "Email is already exist",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"full_name\": \"Jon senior\",\n    \"email\": \"jon123@gmail.com\",\n    \"password\": \"jon123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/api/customers",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "58"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 25 Oct 2025 17:38:07 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3a-IhNyW5mVCCPKGc877v8p2WKlawY\""
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"error\": {\n        \"status\": 500,\n        \"message\": \"Email is already used\"\n    }\n}"
+				},
+				{
+					"name": "Invalid email format",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"full_name\": \"Jon senior\",\n    \"email\": \"jon123@gmail\",\n    \"password\": \"jon123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BaseUrl}}/api/customers",
+							"host": [
+								"{{BaseUrl}}"
+							],
+							"path": [
+								"api",
+								"customers"
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "64"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 25 Oct 2025 17:40:03 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"40-jQd6L10i6bbSep2fEYEpEEvY/4c\""
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"error\": {\n        \"status\": 500,\n        \"message\": \"must match format \\\"email\\\"\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"jon123@gmail.com\", \n    \"password\": \"jon123\"\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/customer/login",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"customer",
+						"login"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"jon@gmail.com\", \n    \"password\": \"abc123\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://demo.evershop.io/customer/login",
+							"protocol": "https",
+							"host": [
+								"demo",
+								"evershop",
+								"io"
+							],
+							"path": [
+								"customer",
+								"login"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "51"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 25 Oct 2025 15:43:06 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"33-xMiaFETYZhKMvgEKXpuFKlTrSUc\""
+						},
+						{
+							"key": "Set-Cookie",
+							"value": "sid=s%3AF-IyXYFYT1uIsg6iKLy6skDQ6TZNvto5.XrRfv0pUEVxU%2F6KQqxP%2BWZ%2FZbbESsYhvgnjFkjMnouc; Path=/; Expires=Sun, 26 Oct 2025 15:43:06 GMT; HttpOnly"
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"sid\": \"F-IyXYFYT1uIsg6iKLy6skDQ6TZNvto5\"\n    }\n}"
+				},
+				{
+					"name": "Invalid email or password",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"jon@gmail.com\", \n    \"password\": \"123456\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://demo.evershop.io/customer/login",
+							"protocol": "https",
+							"host": [
+								"demo",
+								"evershop",
+								"io"
+							],
+							"path": [
+								"customer",
+								"login"
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "62"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 25 Oct 2025 15:41:47 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3e-3owNvcMjeNTQXvMgjBmrB9D3pgc\""
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"error\": {\n        \"status\": 400,\n        \"message\": \"Invalid email or password\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Search shoe",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BaseUrl}}/nike-react-infinity-run-flyknit-171?ajax=true",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"nike-react-infinity-run-flyknit-171"
+					],
+					"query": [
+						{
+							"key": "size",
+							"value": "5",
+							"disabled": true
+						},
+						{
+							"key": "ajax",
+							"value": "true"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://demo.evershop.io/nike-react-infinity-run-flyknit-171?ajax=true",
+							"protocol": "https",
+							"host": [
+								"demo",
+								"evershop",
+								"io"
+							],
+							"path": [
+								"nike-react-infinity-run-flyknit-171"
+							],
+							"query": [
+								{
+									"key": "size",
+									"value": "5",
+									"disabled": true
+								},
+								{
+									"key": "ajax",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "7333"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 04 Oct 2025 18:15:58 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"1ca5-HPUXBuN0cud233UnUmmEFaJ7qDE\""
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"eContext\": {\n        \"graphqlResponse\": {\n            \"e248uix4m5ibqb5x\": \"https://demo.evershop.io/search\",\n            \"e248uix4m5ibqb5y\": {\n                \"attributes\": [\n                    {\n                        \"attributeName\": \"Color\",\n                        \"attributeCode\": \"color\",\n                        \"optionText\": \"Purple\"\n                    }\n                ]\n            },\n            \"e248uix4m5ibqb5z\": {\n                \"description\": [\n                    {\n                        \"id\": \"r__ca5a74f0-173f-4121-ad6c-c7d3f20d2a3b\",\n                        \"size\": 1,\n                        \"columns\": [\n                            {\n                                \"id\": \"c__37f38b5f-8a95-4222-8d13-e9cdedb37ccf\",\n                                \"size\": 1,\n                                \"data\": {\n                                    \"time\": 1725709014759,\n                                    \"blocks\": [\n                                        {\n                                            \"id\": \"mjUrCCjG7r\",\n                                            \"type\": \"paragraph\",\n                                            \"data\": {\n                                                \"text\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum feugiat mi eget elit elementum, id pulvinar tellus eleifend.\"\n                                            }\n                                        },\n                                        {\n                                            \"id\": \"JKTM4rVnx9\",\n                                            \"type\": \"paragraph\",\n                                            \"data\": {\n                                                \"text\": \"Integer porttitor elit id euismod elementum. Nulla vel molestie massa, eget iaculis elit. Quisque a tortor vel lectus ultricies pretium quis non purus. Pellentesque molestie leo eget rutrum tristique.\"\n                                            }\n                                        }\n                                    ],\n                                    \"version\": \"2.30.2\"\n                                }\n                            }\n                        ]\n                    }\n                ]\n            },\n            \"e248uix4m5ibqb60\": {\n                \"productId\": 171,\n                \"sku\": \"NJC44141-Purple-L\",\n                \"name\": \"Nike react infinity run flyknit\",\n                \"gallery\": [\n                    {\n                        \"thumb\": \"https://demositefiles.blob.core.windows.net/images/catalog/1670/7826/plv6172-Purple-thumb.png\"\n                    }\n                ],\n                \"inventory\": {\n                    \"isInStock\": true\n                }\n            },\n            \"e248uix4m5ibqb61\": \"https://demo.evershop.io/api/cart/mine/items\",\n            \"e248uix4m5ibqb62\": {\n                \"name\": \"Nike react infinity run flyknit\",\n                \"sku\": \"NJC44141-Purple-L\",\n                \"price\": {\n                    \"regular\": {\n                        \"value\": 543,\n                        \"text\": \"$543.00\"\n                    },\n                    \"special\": {\n                        \"value\": 543,\n                        \"text\": \"$543.00\"\n                    }\n                }\n            },\n            \"e248uix4m5ibqb63\": {\n                \"uuid\": \"ed6ddd29-f245-4088-8255-de4804fb04a5\",\n                \"image\": {\n                    \"alt\": \"Nike react infinity run flyknit\",\n                    \"thumb\": \"https://demositefiles.blob.core.windows.net/images/catalog/9381/3866/plv3878-Purple-thumb.png\",\n                    \"single\": \"https://demositefiles.blob.core.windows.net/images/catalog/9381/3866/plv3878-Purple-single.png\"\n                },\n                \"gallery\": [\n                    {\n                        \"alt\": \"Nike react infinity run flyknit\",\n                        \"thumb\": \"https://demositefiles.blob.core.windows.net/images/catalog/1670/7826/plv6172-Purple-thumb.png\",\n                        \"single\": \"https://demositefiles.blob.core.windows.net/images/catalog/1670/7826/plv6172-Purple-single.png\"\n                    }\n                ]\n            },\n            \"e248uix4m5ibqb64\": {\n                \"options\": []\n            },\n            \"e248uix4m5ibqb65\": {\n                \"url\": \"https://demo.evershop.io/nike-react-infinity-run-flyknit-171?ajax=true\"\n            },\n            \"e248uix4m5ibqb66\": {\n                \"variantGroup\": {\n                    \"variantAttributes\": [\n                        {\n                            \"attributeId\": 2,\n                            \"attributeCode\": \"size\",\n                            \"attributeName\": \"Size\",\n                            \"options\": [\n                                {\n                                    \"optionId\": 5,\n                                    \"optionText\": \"M\",\n                                    \"productId\": 172\n                                },\n                                {\n                                    \"optionId\": 5,\n                                    \"optionText\": \"M\",\n                                    \"productId\": 170\n                                },\n                                {\n                                    \"optionId\": 5,\n                                    \"optionText\": \"M\",\n                                    \"productId\": 176\n                                },\n                                {\n                                    \"optionId\": 5,\n                                    \"optionText\": \"M\",\n                                    \"productId\": 174\n                                },\n                                {\n                                    \"optionId\": 6,\n                                    \"optionText\": \"L\",\n                                    \"productId\": 169\n                                },\n                                {\n                                    \"optionId\": 6,\n                                    \"optionText\": \"L\",\n                                    \"productId\": 175\n                                },\n                                {\n                                    \"optionId\": 6,\n                                    \"optionText\": \"L\",\n                                    \"productId\": 173\n                                },\n                                {\n                                    \"optionId\": 6,\n                                    \"optionText\": \"L\",\n                                    \"productId\": 171\n                                }\n                            ]\n                        },\n                        {\n                            \"attributeId\": 3,\n                            \"attributeCode\": \"color\",\n                            \"attributeName\": \"Color\",\n                            \"options\": [\n                                {\n                                    \"optionId\": 14,\n                                    \"optionText\": \"Black\",\n                                    \"productId\": 175\n                                },\n                                {\n                                    \"optionId\": 14,\n                                    \"optionText\": \"Black\",\n                                    \"productId\": 176\n                                },\n                                {\n                                    \"optionId\": 17,\n                                    \"optionText\": \"Green\",\n                                    \"productId\": 170\n                                },\n                                {\n                                    \"optionId\": 17,\n                                    \"optionText\": \"Green\",\n                                    \"productId\": 169\n                                },\n                                {\n                                    \"optionId\": 19,\n                                    \"optionText\": \"Pink\",\n                                    \"productId\": 174\n                                },\n                                {\n                                    \"optionId\": 19,\n                                    \"optionText\": \"Pink\",\n                                    \"productId\": 173\n                                },\n                                {\n                                    \"optionId\": 27,\n                                    \"optionText\": \"Purple\",\n                                    \"productId\": 172\n                                },\n                                {\n                                    \"optionId\": 27,\n                                    \"optionText\": \"Purple\",\n                                    \"productId\": 171\n                                }\n                            ]\n                        }\n                    ],\n                    \"items\": [\n                        {\n                            \"attributes\": [\n                                {\n                                    \"attributeCode\": \"size\",\n                                    \"optionId\": 5\n                                },\n                                {\n                                    \"attributeCode\": \"color\",\n                                    \"optionId\": 27\n                                }\n                            ]\n                        },\n                        {\n                            \"attributes\": [\n                                {\n                                    \"attributeCode\": \"size\",\n                                    \"optionId\": 5\n                                },\n                                {\n                                    \"attributeCode\": \"color\",\n                                    \"optionId\": 17\n                                }\n                            ]\n                        },\n                        {\n                            \"attributes\": [\n                                {\n                                    \"attributeCode\": \"size\",\n                                    \"optionId\": 5\n                                },\n                                {\n                                    \"attributeCode\": \"color\",\n                                    \"optionId\": 14\n                                }\n                            ]\n                        },\n                        {\n                            \"attributes\": [\n                                {\n                                    \"attributeCode\": \"size\",\n                                    \"optionId\": 5\n                                },\n                                {\n                                    \"attributeCode\": \"color\",\n                                    \"optionId\": 19\n                                }\n                            ]\n                        },\n                        {\n                            \"attributes\": [\n                                {\n                                    \"attributeCode\": \"size\",\n                                    \"optionId\": 6\n                                },\n                                {\n                                    \"attributeCode\": \"color\",\n                                    \"optionId\": 17\n                                }\n                            ]\n                        },\n                        {\n                            \"attributes\": [\n                                {\n                                    \"attributeCode\": \"size\",\n                                    \"optionId\": 6\n                                },\n                                {\n                                    \"attributeCode\": \"color\",\n                                    \"optionId\": 14\n                                }\n                            ]\n                        },\n                        {\n                            \"attributes\": [\n                                {\n                                    \"attributeCode\": \"size\",\n                                    \"optionId\": 6\n                                },\n                                {\n                                    \"attributeCode\": \"color\",\n                                    \"optionId\": 19\n                                }\n                            ]\n                        },\n                        {\n                            \"attributes\": [\n                                {\n                                    \"attributeCode\": \"size\",\n                                    \"optionId\": 6\n                                },\n                                {\n                                    \"attributeCode\": \"color\",\n                                    \"optionId\": 27\n                                }\n                            ]\n                        }\n                    ]\n                }\n            },\n            \"e248uix4m5ibqb67\": \"https://demo.evershop.io/cart\",\n            \"e248uix4m5ibqb68\": null,\n            \"e248uix4m5ibqb69\": {\n                \"breadcrumbs\": [\n                    {\n                        \"title\": \"Home\",\n                        \"url\": \"/\"\n                    },\n                    {\n                        \"title\": \"Nike React Infinity Run Flyknit\",\n                        \"url\": \"https://demo.evershop.io/nike-react-infinity-run-flyknit-171?ajax=true\"\n                    }\n                ]\n            },\n            \"e248uix4m5ibqb6a\": {\n                \"copyRight\": \"© 2022 Evershop. All Rights Reserved.\"\n            },\n            \"e248uix4m5ibqb6b\": {\n                \"title\": \"Nike React Infinity Run Flyknit\",\n                \"description\": \"Nike React Infinity Run Flyknit\"\n            },\n            \"e248uix4m5ibqb6c\": {\n                \"headTags\": {\n                    \"metas\": [\n                        {\n                            \"name\": \"robots\",\n                            \"content\": \"noindex\",\n                            \"charSet\": null,\n                            \"httpEquiv\": null,\n                            \"property\": null,\n                            \"itemProp\": null,\n                            \"itemType\": null,\n                            \"itemID\": null,\n                            \"lang\": null\n                        }\n                    ],\n                    \"links\": [],\n                    \"scripts\": [],\n                    \"base\": null\n                }\n            },\n            \"e248uix4m5ibqb6d\": {\n                \"logo\": {\n                    \"src\": null,\n                    \"alt\": null,\n                    \"width\": null,\n                    \"height\": null\n                }\n            },\n            \"e248uix4m5ibqb6e\": null,\n            \"e248uix4m5ibqb6f\": \"https://demo.evershop.io/account\",\n            \"e248uix4m5ibqb6g\": \"https://demo.evershop.io/account/login\",\n            \"enel0jvomgclgeg7\": {\n                \"menus\": [\n                    {\n                        \"id\": \"nel0jvomgclgegp\",\n                        \"name\": \"Shop ❤️\",\n                        \"url\": \"javascript:void(0)\",\n                        \"type\": \"custom\",\n                        \"uuid\": \"javascript:void(0)\",\n                        \"children\": [\n                            {\n                                \"name\": \"Men\",\n                                \"url\": \"/men\",\n                                \"type\": \"custom\",\n                                \"uuid\": \"/men\"\n                            },\n                            {\n                                \"name\": \"Women\",\n                                \"url\": \"/women\",\n                                \"type\": \"custom\",\n                                \"uuid\": \"/women\"\n                            }\n                        ]\n                    },\n                    {\n                        \"id\": \"nel0jvomgclgegs\",\n                        \"name\": \"About us\",\n                        \"url\": \"/page/about-us\",\n                        \"type\": \"custom\",\n                        \"uuid\": \"/page/about-us\",\n                        \"children\": []\n                    }\n                ],\n                \"isMain\": true,\n                \"className\": \"\"\n            }\n        },\n        \"propsMap\": {\n            \"137dcfd8bf7950dd6201684efdcb40a1\": [\n                {\n                    \"origin\": \"searchPageUrl\",\n                    \"alias\": \"e248uix4m5ibqb5x\"\n                }\n            ],\n            \"e4ab3d4f0ea86bebb04629f56c069e9c\": [\n                {\n                    \"origin\": \"product\",\n                    \"alias\": \"e248uix4m5ibqb5y\"\n                }\n            ],\n            \"46cb417b95efad524a67c4615875e035\": [\n                {\n                    \"origin\": \"product\",\n                    \"alias\": \"e248uix4m5ibqb5z\"\n                }\n            ],\n            \"caa37b6d744f967065b272cca5eeb693\": [\n                {\n                    \"origin\": \"product\",\n                    \"alias\": \"e248uix4m5ibqb60\"\n                },\n                {\n                    \"origin\": \"action\",\n                    \"alias\": \"e248uix4m5ibqb61\"\n                }\n            ],\n            \"4dbbd952ec9ff5ae3bd84215fe3ed686\": [\n                {\n                    \"origin\": \"product\",\n                    \"alias\": \"e248uix4m5ibqb62\"\n                }\n            ],\n            \"402857eef7671c118012f69fe210a450\": [\n                {\n                    \"origin\": \"product\",\n                    \"alias\": \"e248uix4m5ibqb63\"\n                }\n            ],\n            \"efafb36000c919a9834ec55ad7efb2b8\": [],\n            \"1e2019d92b8e09581963626092648138\": [\n                {\n                    \"origin\": \"product\",\n                    \"alias\": \"e248uix4m5ibqb64\"\n                }\n            ],\n            \"98f1ff6c860c91055b77df1c8219ccaa\": [\n                {\n                    \"origin\": \"pageInfo\",\n                    \"alias\": \"e248uix4m5ibqb65\"\n                },\n                {\n                    \"origin\": \"product\",\n                    \"alias\": \"e248uix4m5ibqb66\"\n                }\n            ],\n            \"5248a628c0ba0eb2edc726fbc70778f8\": [\n                {\n                    \"origin\": \"cartUrl\",\n                    \"alias\": \"e248uix4m5ibqb67\"\n                },\n                {\n                    \"origin\": \"cart\",\n                    \"alias\": \"e248uix4m5ibqb68\"\n                }\n            ],\n            \"45515ab09f9ce8f561fc40ca4ffb7b2f\": [\n                {\n                    \"origin\": \"pageInfo\",\n                    \"alias\": \"e248uix4m5ibqb69\"\n                }\n            ],\n            \"03ce62a99b643c53cea33f6fc2c573f5\": [\n                {\n                    \"origin\": \"themeConfig\",\n                    \"alias\": \"e248uix4m5ibqb6a\"\n                }\n            ],\n            \"170528765f0295e4db900fd92ea387bc\": [\n                {\n                    \"origin\": \"pageInfo\",\n                    \"alias\": \"e248uix4m5ibqb6b\"\n                },\n                {\n                    \"origin\": \"themeConfig\",\n                    \"alias\": \"e248uix4m5ibqb6c\"\n                }\n            ],\n            \"2aa0bf53e05360bd37f2dd0982998263\": [],\n            \"a20b83833c6ae10ded5077b0943cfef5\": [\n                {\n                    \"origin\": \"themeConfig\",\n                    \"alias\": \"e248uix4m5ibqb6d\"\n                }\n            ],\n            \"18bf66723f1e3394e1ebb5dce01e8097\": [],\n            \"fef4b1d9ae2122930f9c33edbb982d6e\": [\n                {\n                    \"origin\": \"customer\",\n                    \"alias\": \"e248uix4m5ibqb6e\"\n                },\n                {\n                    \"origin\": \"accountUrl\",\n                    \"alias\": \"e248uix4m5ibqb6f\"\n                },\n                {\n                    \"origin\": \"loginUrl\",\n                    \"alias\": \"e248uix4m5ibqb6g\"\n                }\n            ],\n            \"b9b0aede0abb0546fe77c67089bdd6f5\": [\n                {\n                    \"origin\": \"collection\",\n                    \"alias\": \"e248uix4m5ibqb6h\"\n                }\n            ],\n            \"78d4735155d485f34d387c8394613fb7\": [\n                {\n                    \"origin\": \"textWidget\",\n                    \"alias\": \"e248uix4m5ibqb6l\"\n                }\n            ],\n            \"d71e8a0220472a4a5360ae305aa98d5b\": [\n                {\n                    \"origin\": \"basicMenuWidget\",\n                    \"alias\": \"e248uix4m5ibqb6p\"\n                }\n            ],\n            \"e9869af9cb99540caac4704f0a1d6de86\": [\n                {\n                    \"origin\": \"basicMenuWidget\",\n                    \"alias\": \"enel0jvomgclgeg7\"\n                }\n            ]\n        },\n        \"widgets\": [\n            {\n                \"sortOrder\": 1,\n                \"areaId\": [\n                    \"header\"\n                ],\n                \"type\": \"basic_menu\",\n                \"id\": \"e9869af9cb99540caac4704f0a1d6de86\"\n            }\n        ],\n        \"notifications\": []\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Add to cart",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"sku\": \"NJC44141-Green-M\", \r\n    \"qty\": \"1\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/api/cart/mine/items",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"api",
+						"cart",
+						"mine",
+						"items"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update cart",
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "ajax",
+						"value": "true",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"qty\": 2,\n    \"action\": \"increase\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/api/cart/a1e33199-fda9-431c-9b7e-26175ccedc57/items/c8b78597-b360-4413-8e3b-94f8c7a14879",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"api",
+						"cart",
+						"a1e33199-fda9-431c-9b7e-26175ccedc57",
+						"items",
+						"c8b78597-b360-4413-8e3b-94f8c7a14879"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "decrease",
+					"originalRequest": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "ajax",
+								"value": "true",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"qty\": 1,\n    \"action\": \"decrease\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://demo.evershop.io/api/cart/a1e33199-fda9-431c-9b7e-26175ccedc57/items/c8b78597-b360-4413-8e3b-94f8c7a14879",
+							"protocol": "https",
+							"host": [
+								"demo",
+								"evershop",
+								"io"
+							],
+							"path": [
+								"api",
+								"cart",
+								"a1e33199-fda9-431c-9b7e-26175ccedc57",
+								"items",
+								"c8b78597-b360-4413-8e3b-94f8c7a14879"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "1211"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 10 Oct 2025 18:12:26 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"4bb-QL3Wd7qS0x9gxQlAZ4L9EK1gVVw\""
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"item\": {\n            \"cart_item_id\": 100920,\n            \"uuid\": \"c8b78597-b360-4413-8e3b-94f8c7a14879\",\n            \"cart_id\": 85226,\n            \"product_id\": 170,\n            \"productUrl\": \"/nike-react-infinity-run-flyknit-170\",\n            \"product_uuid\": \"d2187251-f764-463f-98d2-88c21639f73a\",\n            \"product_sku\": \"NJC44141-Green-M\",\n            \"group_id\": 1,\n            \"category_id\": null,\n            \"product_name\": \"Nike react infinity run flyknit\",\n            \"thumbnail\": \"https://demositefiles.blob.core.windows.net/images/catalog/8323/5059/plv1929-Green-thumb.png\",\n            \"product_weight\": 9.4,\n            \"tax_class_id\": 1,\n            \"qty\": 9,\n            \"variant_group_id\": 100,\n            \"variant_options\": \"[{\\\"attribute_code\\\":\\\"size\\\",\\\"attribute_name\\\":\\\"Size\\\",\\\"attribute_id\\\":2,\\\"option_id\\\":5,\\\"option_text\\\":\\\"M\\\"},{\\\"attribute_code\\\":\\\"color\\\",\\\"attribute_name\\\":\\\"Color\\\",\\\"attribute_id\\\":3,\\\"option_id\\\":17,\\\"option_text\\\":\\\"Green\\\"}]\",\n            \"removeUrl\": \"/api/cart/mine/items/c8b78597-b360-4413-8e3b-94f8c7a14879\",\n            \"tax_percent\": 0,\n            \"product_price\": 543,\n            \"product_price_incl_tax\": 543,\n            \"tax_amount_before_discount\": 0,\n            \"final_price\": 543,\n            \"final_price_incl_tax\": 543,\n            \"line_total\": 4887,\n            \"line_total_incl_tax\": 4887,\n            \"discount_amount\": 0,\n            \"tax_amount\": 0,\n            \"line_total_with_discount\": 4887,\n            \"line_total_with_discount_incl_tax\": 4887,\n            \"errors\": {}\n        },\n        \"count\": 1,\n        \"cartId\": \"a1e33199-fda9-431c-9b7e-26175ccedc57\"\n    }\n}"
+				},
+				{
+					"name": "increase",
+					"originalRequest": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "ajax",
+								"value": "true",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"qty\": 2,\n    \"action\": \"increase\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://demo.evershop.io/api/cart/a1e33199-fda9-431c-9b7e-26175ccedc57/items/c8b78597-b360-4413-8e3b-94f8c7a14879",
+							"protocol": "https",
+							"host": [
+								"demo",
+								"evershop",
+								"io"
+							],
+							"path": [
+								"api",
+								"cart",
+								"a1e33199-fda9-431c-9b7e-26175ccedc57",
+								"items",
+								"c8b78597-b360-4413-8e3b-94f8c7a14879"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Length",
+							"value": "1212"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 10 Oct 2025 18:12:59 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"4bc-St7GTz29VYwdLKd5U/ifaOWLCTQ\""
+						},
+						{
+							"key": "request-context",
+							"value": "appId=cid-v1:"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"data\": {\n        \"item\": {\n            \"cart_item_id\": 100920,\n            \"uuid\": \"c8b78597-b360-4413-8e3b-94f8c7a14879\",\n            \"cart_id\": 85226,\n            \"product_id\": 170,\n            \"productUrl\": \"/nike-react-infinity-run-flyknit-170\",\n            \"product_uuid\": \"d2187251-f764-463f-98d2-88c21639f73a\",\n            \"product_sku\": \"NJC44141-Green-M\",\n            \"group_id\": 1,\n            \"category_id\": null,\n            \"product_name\": \"Nike react infinity run flyknit\",\n            \"thumbnail\": \"https://demositefiles.blob.core.windows.net/images/catalog/8323/5059/plv1929-Green-thumb.png\",\n            \"product_weight\": 9.4,\n            \"tax_class_id\": 1,\n            \"qty\": 11,\n            \"variant_group_id\": 100,\n            \"variant_options\": \"[{\\\"attribute_code\\\":\\\"size\\\",\\\"attribute_name\\\":\\\"Size\\\",\\\"attribute_id\\\":2,\\\"option_id\\\":5,\\\"option_text\\\":\\\"M\\\"},{\\\"attribute_code\\\":\\\"color\\\",\\\"attribute_name\\\":\\\"Color\\\",\\\"attribute_id\\\":3,\\\"option_id\\\":17,\\\"option_text\\\":\\\"Green\\\"}]\",\n            \"removeUrl\": \"/api/cart/mine/items/c8b78597-b360-4413-8e3b-94f8c7a14879\",\n            \"tax_percent\": 0,\n            \"product_price\": 543,\n            \"product_price_incl_tax\": 543,\n            \"tax_amount_before_discount\": 0,\n            \"final_price\": 543,\n            \"final_price_incl_tax\": 543,\n            \"line_total\": 5973,\n            \"line_total_incl_tax\": 5973,\n            \"discount_amount\": 0,\n            \"tax_amount\": 0,\n            \"line_total_with_discount\": 5973,\n            \"line_total_with_discount_incl_tax\": 5973,\n            \"errors\": {}\n        },\n        \"count\": 1,\n        \"cartId\": \"a1e33199-fda9-431c-9b7e-26175ccedc57\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "verify cart",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{BaseUrl}}/cart?ajax=true&product_sku=NJC44141-Green-M",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"cart"
+					],
+					"query": [
+						{
+							"key": "ajax",
+							"value": "true"
+						},
+						{
+							"key": "product_sku",
+							"value": "NJC44141-Green-M"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add coupon",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"coupon\": \"Hello2025\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/api/carts/70511f17-a502-4a50-8b73-db8ff15a2cfa/coupons",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"api",
+						"carts",
+						"70511f17-a502-4a50-8b73-db8ff15a2cfa",
+						"coupons"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CheckOut",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://m.stripe.com/6",
+					"protocol": "https",
+					"host": [
+						"m",
+						"stripe",
+						"com"
+					],
+					"path": [
+						"6"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add note",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"note\": \"Happy Birthday\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/api/carts/70511f17-a502-4a50-8b73-db8ff15a2cfa/shippingNotes",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"api",
+						"carts",
+						"70511f17-a502-4a50-8b73-db8ff15a2cfa",
+						"shippingNotes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Continue Shopping",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"jon123@gmail.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/api/carts/70511f17-a502-4a50-8b73-db8ff15a2cfa/contacts",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"api",
+						"carts",
+						"70511f17-a502-4a50-8b73-db8ff15a2cfa",
+						"contacts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add address",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"address\": {\n        \"full_name\": \"jon\",\n        \"telephone\": \"0111111\",\n        \"address_1\": \"USA\",\n        \"city\": \"shikago\",\n        \"country\": \"US\",\n        \"province\": \"US-AL\",\n        \"address_2\": \"california\",\n        \"postcode\": \"1111\"\n    },\n    \"type\": \"shipping\"\n}\n// {\n//     \"address_1\": \"USA\",\n//     \"city\": \"Shikago\",\n//     \"country\": \"US\",\n//     \"full_name\": \"jon\",\n//     \"postcode\": \"1111\",\n//     \"province\": \"US-CA\",\n//     \"telephone\": \"01111111\",\n//     \"type\": \"shipping\"\n// }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BaseUrl}}/api/carts/70511f17-a502-4a50-8b73-db8ff15a2cfa/addresses",
+					"host": [
+						"{{BaseUrl}}"
+					],
+					"path": [
+						"api",
+						"carts",
+						"70511f17-a502-4a50-8b73-db8ff15a2cfa",
+						"addresses"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Payment_Method",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://demo.evershop.io/api/paymentMethods",
+					"protocol": "https",
+					"host": [
+						"demo",
+						"evershop",
+						"io"
+					],
+					"path": [
+						"api",
+						"paymentMethods"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "BaseUrl",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
